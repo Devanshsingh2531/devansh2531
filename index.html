@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sorry, Anshita</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Open+Sans&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #fbd3e9, #bb377d);
+      font-family: 'Open Sans', sans-serif;
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .intro {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: #00000090;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 10;
+    }
+
+    .intro h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 64px;
+      margin-bottom: 30px;
+    }
+
+    .start-btn {
+      padding: 15px 30px;
+      background-color: #fff;
+      color: #bb377d;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      cursor: pointer;
+      animation: glow 1.5s infinite;
+      transition: transform 0.3s ease;
+    }
+
+    .start-btn:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 5px #fff; }
+      50% { box-shadow: 0 0 20px #fff; }
+      100% { box-shadow: 0 0 5px #fff; }
+    }
+
+    .hero {
+      padding: 100px 20px 60px;
+      display: none;
+    }
+
+    .hero h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+
+    .message-line {
+      font-size: 20px;
+      margin: 20px auto;
+      max-width: 700px;
+      line-height: 1.8;
+    }
+
+    .romantic-lines {
+      margin-top: 50px;
+      font-size: 22px;
+      font-weight: bold;
+      line-height: 1.6;
+      font-style: italic;
+      color: #ffe6f0;
+    }
+
+    .footer {
+      margin-top: 40px;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .heart {
+      font-size: 40px;
+      animation: pulse 1s infinite;
+      margin-top: 30px;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    /* Floating hearts */
+    .floating-heart {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      font-size: 24px;
+      color: pink;
+      animation: floatHeart 8s linear infinite;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateX(0) translateY(0); opacity: 1; }
+      100% { transform: translateX(-50vw) translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating hearts -->
+  <div class="floating-heart" style="left: 10%;">💗</div>
+  <div class="floating-heart" style="left: 30%;">💖</div>
+  <div class="floating-heart" style="left: 60%;">💘</div>
+  <div class="floating-heart" style="left: 80%;">❤️</div>
+
+  <!-- Intro Section -->
+  <div class="intro" id="intro">
+    <h1>Dear Anshita Sharma 💫</h1>
+    <button class="start-btn" onclick="startMessage()">Tap to Begin</button>
+  </div>
+
+  <!-- Main Section -->
+  <div class="hero" id="hero">
+    <h1>I’m Sorry, Anshita 🥺</h1>
+
+    <div id="message-container"></div>
+
+    <!-- Romantic Hindi Lines -->
+    <div class="romantic-lines" id="hindiLines" style="display:none;">
+      सॉरी उस पल के लिए जब तुम्हें मेरी वजह से दर्द हुआ 💔<br>
+      तुम मेरी ज़िन्दगी की वो धड़कन हो ❤️<br>
+      जिसके बिना सब कुछ अधूरा लगता है 😔<br>
+      मुझे माफ कर दो, मेरे दिल की रानी 👑
+    </div>
+
+    <div class="heart">💖</div>
+
+    <div class="footer">
+      Made with endless love and regret by [DEVANSH SINGH ["YOUR HUBBY"] ]
+    </div>
+  </div>
+
+  <script>
+    const lines = [
+      "Sometimes words fail to express what the heart feels... 💭",
+      "But I want you to know, I never meant to hurt you 😢",
+      "You're the most precious part of my world 🌍",
+      "I miss your smile, your laughter, your warmth 😊",
+      "I’m truly, deeply sorry from the bottom of my heart 💔",
+      "Anshita, you are my everything 💖"
+    ];
+
+    let currentLine = 0;
+
+    function startMessage() {
+      document.getElementById('intro').style.display = 'none';
+      document.getElementById('hero').style.display = 'block';
+      typeLine();
+    }
+
+    function typeLine() {
+      if (currentLine >= lines.length) {
+        document.getElementById("hindiLines").style.display = 'block';
+        return;
+      }
+
+      const container = document.getElementById('message-container');
+      const newLine = document.createElement('div');
+      newLine.className = 'message-line';
+      container.appendChild(newLine);
+
+      let i = 0;
+      const text = lines[currentLine];
+      const interval = setInterval(() => {
+        newLine.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) {
+          clearInterval(interval);
+          currentLine++;
+          setTimeout(typeLine, 1000); // delay before next line
+        }
+      }, 50);
+    }
+  </script>
+
+</body>
+</html>
